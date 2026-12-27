@@ -109,3 +109,19 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+self.addEventListener("push", (event) => {
+  event.waitUntil(
+    self.registration.showNotification("مُنبّه النوبة والتوقيع", {
+      body: "حان وقت توقيع الدوام اليوم — اضغط لفتح التطبيق.",
+      icon: "./icons/icon-192.png",
+      badge: "./icons/icon-192.png",
+      dir: "rtl",
+      lang: "ar"
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(clients.openWindow("./"));
+});
