@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مُنبّه النوبة والتوقيع</title>
+
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="description" content="إدارة المناوبات والتذكير بتوقيع الدوام مع دعم العمل دون إنترنت." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مُنبّه النوبة" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="preload" href="./fonts/tajawal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/tajawal-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/tajawal-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- Shared SVG Icon Sprite (defined once, zero duplication) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="ico-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="17" rx="3"/>
+        <path d="M8 2v4M16 2v4M3 10h18"/>
+        <path d="M9 15.5l2 2 4.5-4.5" stroke="#14B8A6" stroke-width="2.2"/>
+      </symbol>
+      <symbol id="ico-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/>
+      </symbol>
+      <symbol id="ico-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </symbol>
+      <symbol id="ico-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+      </symbol>
+      <symbol id="ico-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </symbol>
+      <symbol id="ico-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </symbol>
+      <symbol id="ico-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </symbol>
+      <symbol id="ico-check-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </symbol>
+      <symbol id="ico-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </symbol>
+      <symbol id="ico-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+      </symbol>
+      <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </symbol>
+      <symbol id="ico-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+      </symbol>
+      <symbol id="ico-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+      </symbol>
+      <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </symbol>
+      <symbol id="ico-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+      </symbol>
+      <symbol id="ico-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+      </symbol>
+      <symbol id="ico-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </symbol>
+      <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </symbol>
+      <symbol id="ico-chev-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </symbol>
+      <symbol id="ico-chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </symbol>
+      <symbol id="ico-chev-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="ios-status-cover" aria-hidden="true"></div>
+
+  <!-- Update Available Bar -->
+  <div id="updateBar" class="update-bar" role="alert">
+    <div>
+      <strong style="font-size:13.5px;display:block;">يتوفر تحديث جديد للتطبيق</strong>
+      <small style="color:#BAE6FD;font-size:12px;">اضغط لتفعيل أحدث نسخة فوراً.</small>
+    </div>
+    <button type="button" id="btnApplyUpdate" class="btn-mini accent">تحديث الآن</button>
+  </div>
+
+  <!-- Navigation (Bottom bar on mobile, sticky pill header on desktop) -->
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg class="icon-lg"><use href="#ico-app"/></svg>
+        </div>
+        <div>
+          <h1>مُنبّه النوبة والتوقيع</h1>
+          <small>تطبيق مستقل لتنظيم المناوبات</small>
+        </div>
+      </div>
+      <div id="netBadge" class="status-pill">
+        <span id="netDot" class="dot"></span>
+        <span id="netText">متصل</span>
+      </div>
+    </header>
+  </div>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-view="today">
+        <svg class="icon-lg"><use href="#ico-home"/></svg>
+        <span>اليوم</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="calendar">
+        <svg class="icon-lg"><use href="#ico-calendar"/></svg>
+        <span>الجدول</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="log">
+        <svg class="icon-lg"><use href="#ico-chart"/></svg>
+        <span>السجل</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="settings">
+        <svg class="icon-lg"><use href="#ico-settings"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="app-shell">
+    <!-- Local file:// Warning -->
+    <div id="localFileBanner" class="banner danger">
+      <div class="banner-head">
+        <span class="banner-title">
+          <svg class="icon-sm" style="color:#FDA4AF"><use href="#ico-warn"/></svg>
+          <span>تم فتح التطبيق كملف محلي</span>
+        </span>
+        <button type="button" id="btnCloseLocalBanner" class="close-x" aria-label="إغلاق">
+          <svg class="icon-sm"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      التشغيل المباشر من ملف محلي (<span class="ltr">file://</span>) يُعطّل الوحدات البرمجية والعمل دون إنترنت. ارفع ملف الـ ZIP مجاناً على <span class="ltr">Cloudflare Pages</span> ليعمل كتطبيق كامل.
+    </div>
+
+    <!-- Onboarding Banner -->
+    <div id="onboardingBanner" class="banner info">
+      <div class="banner-head">
+        <span class="banner-title">
+          <svg class="icon-sm" style="color:var(--primary)"><use href="#ico-info"/></svg>
+          <span>الجدول الحالي افتراضي — اضبط دوامك أولاً</span>
+        </span>
+      </div>
+      تأكّد من ضبط تاريخ نوبتك وأوقات التوقيع ورابط البوابة من الإعدادات حتى يعرض التطبيق أيام دوامك بدقة.
+      <div class="banner-actions">
+        <button type="button" id="btnStartSetup" class="btn-mini accent">ضبط جدولي الآن</button>
+        <button type="button" id="btnMarkConfigured" class="btn-mini">الجدول مناسب لي</button>
+      </div>
+    </div>
+
+    <!-- iOS Storage Isolation Banner -->
+    <div id="iosIsoBanner" class="banner warn">
+      <div class="banner-head">
+        <span class="banner-title">
+          <svg class="icon-sm" style="color:var(--warn)"><use href="#ico-phone"/></svg>
+          <span>ثبّت التطبيق على الشاشة الرئيسية أولاً</span>
+        </span>
+        <button type="button" id="btnDismissIosIso" class="close-x" aria-label="إغلاق">
+          <svg class="icon-sm"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      في الآيفون، بيانات متصفح <b>سفاري</b> منفصلة عن بيانات أيقونة الشاشة الرئيسية. ثبّت التطبيق أولاً ثم اضبط جدولك داخله (أو صدّر نسخة احتياطية لنقلها).
+      <div class="banner-actions">
+        <button type="button" id="btnBannerInstallGuide" class="btn-mini warn-btn">خطوات التثبيت</button>
+        <button type="button" id="btnBannerExportJson" class="btn-mini">تصدير بياناتي</button>
+      </div>
+    </div>
+
+    <!-- Android / Desktop Install Prompt Banner -->
+    <div id="installPromptBanner" class="banner info">
+      <div class="banner-head">
+        <span class="banner-title">
+          <svg class="icon-sm" style="color:var(--primary)"><use href="#ico-download"/></svg>
+          <span>ثبّت التطبيق على جهازك</span>
+        </span>
+        <button type="button" id="btnDismissInstallPrompt" class="close-x" aria-label="إغلاق">
+          <svg class="icon-sm"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      ثبّت <b>مُنبّه النوبة</b> كتطبيق مستقل يعمل بسرعة ودون إنترنت مباشرة من الشاشة الرئيسية.
+      <div class="banner-actions">
+        <button type="button" id="btnTriggerInstall" class="btn-mini accent">تثبيت التطبيق الآن</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: TODAY -->
+    <section id="view-today" class="view active" aria-label="شاشة اليوم">
+      <div class="desktop-grid-2">
+        <div id="heroCard" class="card hero-card state-pending">
+          <div class="hero-top-row">
+            <div id="portalStrip" class="portal-warning-strip strip-pending"></div>
+            <div id="nightShiftPill" class="night-shift-pill">
+              <svg class="icon-sm"><use href="#ico-moon"/></svg>
+              <span id="nightShiftText">ضمن نوبة الأمس</span>
+            </div>
+          </div>
+
+          <div id="heroDate" class="hero-date"></div>
+          <h2 id="heroTitle" class="hero-title">يوم عمل — موعد التوقيع</h2>
+          <p id="heroSub" class="hero-sub"></p>
+
+          <div class="meta-grid">
+            <div class="meta-box">
+              <span id="meta1Label">نافذة التوقيع</span>
+              <strong id="meta1Value">--</strong>
+            </div>
+            <div class="meta-box">
+              <span id="meta2Label">حالة الوقت الآن</span>
+              <strong id="meta2Value">--</strong>
+            </div>
+          </div>
+
+          <div id="todayActions" class="action-stack">
+            <button type="button" id="btnOpenPortal" class="btn btn-primary">
+              <svg class="icon"><use href="#ico-external"/></svg>
+              <span>أنا بالدوام — افتح بوابة التوقيع</span>
+            </button>
+
+            <div id="sliderContainer">
+              <div id="confirmSlider" class="slider-wrap" role="button" tabindex="0" aria-label="اسحب لليسار أو اضغط Enter لتأكيد التوقيع">
+                <div id="sliderFill" class="slider-fill"></div>
+                <div id="sliderLabel" class="slider-label">اسحب لليسار بعد التوقيع للتأكيد</div>
+                <div id="sliderThumb" class="slider-thumb" aria-hidden="true">
+                  <svg class="icon"><use href="#ico-check"/></svg>
+                </div>
+              </div>
+              <div class="slider-a11y-hint">
+                <button type="button" id="btnAltConfirm" class="btn-alt-confirm">تأكيد بديل بنقرتين (لتسهيل الوصول)</button>
+              </div>
+            </div>
+
+            <button type="button" id="btnUndoToday" class="btn btn-danger-outline" style="display:none;">
+              إلغاء تأكيد اليوم (لم أوقّع بعد)
+            </button>
+          </div>
+
+          <div id="noteCollapseWrap" style="margin-top:14px;display:none;">
+            <button type="button" id="btnExpandNote" class="btn btn-ghost">
+              <svg class="icon-sm"><use href="#ico-plus"/></svg>
+              <span>إضافة ملاحظة لهذا اليوم</span>
+            </button>
+          </div>
+
+          <div id="noteInputWrap" class="form-group" style="margin-top:14px;margin-bottom:0;">
+            <div class="note-header">
+              <label for="todayNote">ملاحظة سريعة لليوم (اختياري)</label>
+              <span id="noteSaveState" class="save-state" aria-live="polite">
+                <svg class="icon-sm"><use href="#ico-check"/></svg>
+                تم الحفظ
+              </span>
+            </div>
+            <input id="todayNote" type="text" maxlength="300" placeholder="مثال: بدّلت مع زميل / وقّعت الساعة 08:05" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">
+            <span class="sec-title-main">
+              <svg class="icon" style="color:var(--primary)"><use href="#ico-calendar"/></svg>
+              <span>الأيام السبعة القادمة</span>
+            </span>
+            <button type="button" id="btnOpenFullCalendar" class="btn-mini">الجدول الشهري</button>
+          </div>
+          <div id="upcomingList" class="upcoming-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CALENDAR -->
+    <section id="view-calendar" class="view" aria-label="الجدول الشهري">
+      <div class="card">
+        <div class="cal-header">
+          <button type="button" id="btnCalPrev" class="cal-nav-btn" aria-label="الشهر السابق">
+            <svg class="icon"><use href="#ico-chev-right"/></svg>
+          </button>
+          <h2 id="calMonthLabel">ديسمبر 2026</h2>
+          <button type="button" id="btnCalNext" class="cal-nav-btn" aria-label="الشهر التالي">
+            <svg class="icon"><use href="#ico-chev-left"/></svg>
+          </button>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <div>سبت</div><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+        <div class="cal-legend">
+          <span><i class="swatch" style="background:#F59E0B;"></i>يوم عمل</span>
+          <span><i class="swatch" style="background:#14B8A6;"></i>تم التوقيع</span>
+          <span><i class="swatch" style="background:#A78BFA;"></i>إجازة</span>
+          <span><i class="swatch" style="background:#334155;"></i>خارج النوبة</span>
+          <span><i class="swatch-dot"></i>ملاحظة / تعديل</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0 0;line-height:1.6;">
+          اضغط على أي يوم لتبديل النوبة، تسجيل إجازة، أو تحديث منبّهه في التقويم.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LOG & STATS -->
+    <section id="view-log" class="view" aria-label="السجل والإحصائيات">
+      <div class="card" style="padding:12px 14px;">
+        <div class="cal-header" style="margin-bottom:0;">
+          <button type="button" id="btnLogPrev" class="cal-nav-btn" aria-label="الشهر السابق">
+            <svg class="icon"><use href="#ico-chev-right"/></svg>
+          </button>
+          <div style="text-align:center;flex:1;">
+            <h2 id="logMonthLabel" style="margin:0;font-size:15.5px;">إحصائيات ديسمبر 2026</h2>
+            <button type="button" id="btnBackCurrentMonth" class="btn-mini" style="display:none;margin-top:6px;min-height:32px;padding:4px 10px;">العودة للشهر الحالي</button>
+          </div>
+          <button type="button" id="btnLogNext" class="cal-nav-btn" aria-label="الشهر التالي">
+            <svg class="icon"><use href="#ico-chev-left"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <strong id="statWork" style="color:var(--primary);">0</strong>
+          <span>أيام العمل</span>
+        </div>
+        <div class="stat-box">
+          <strong id="statSigned" style="color:var(--success);">0</strong>
+          <span>تم التوقيع</span>
+        </div>
+        <div class="stat-box">
+          <strong id="statRate" style="color:var(--warn);">0%</strong>
+          <span>نسبة الالتزام</span>
+        </div>
+      </div>
+
+      <div class="desktop-grid-2">
+        <div class="card">
+          <div class="sec-title">
+            <span class="sec-title-main">
+              <svg class="icon" style="color:var(--success)"><use href="#ico-check-box"/></svg>
+              <span>سجل التوقيعات</span>
+            </span>
+            <span class="badge b-off" id="logCountBadge">0 سجل</span>
+          </div>
+          <div id="logList" class="upcoming-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">
+            <span class="sec-title-main">
+              <svg class="icon" style="color:var(--primary)"><use href="#ico-save"/></svg>
+              <span>النسخ الاحتياطي ونقل البيانات</span>
+            </span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 12px 0;line-height:1.65;">
+            احفظ نسخة احتياطية خفيفة لاستعادة جدولك وسجلك عند تغيير الهاتف أو إعادة تثبيت التطبيق.
+          </p>
+          <div class="two-col">
+            <button type="button" id="btnExportJson" class="btn btn-secondary">
+              <svg class="icon-sm"><use href="#ico-download"/></svg>
+              <span>تصدير نسخة</span>
+            </button>
+            <button type="button" id="btnImportJson" class="btn btn-secondary">
+              <svg class="icon-sm"><use href="#ico-upload"/></svg>
+              <span>استيراد نسخة</span>
+            </button>
+          </div>
+          <input id="importFile" type="file" accept="application/json,.json" style="display:none;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SETTINGS -->
+    <section id="view-settings" class="view" aria-label="الإعدادات">
+      <div class="desktop-grid-2">
+        <form id="settingsForm" class="card" novalidate>
+          <div class="sec-title">
+            <span class="sec-title-main">
+              <svg class="icon" style="color:var(--primary)"><use href="#ico-settings"/></svg>
+              <span>إعدادات نظام المناوبات</span>
+            </span>
+            <span id="settingsDirtyBadge" class="dirty-pill">غير محفوظ</span>
+          </div>
+
+          <div id="settingsError" class="form-error" role="alert"></div>
+
+          <div class="form-group">
+            <label for="cfgAnchor">تاريخ يوم عمل مؤكد (بداية الدورة)</label>
+            <input id="cfgAnchor" type="date" class="ltr" required />
+            <small>يُستخدم هذا اليوم لحساب جميع المناوبات تلقائياً على مدار السنة دون تأثر بالتوقيت الصيفي.</small>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label for="cfgWorkDays">أيام العمل (1–30)</label>
+              <input id="cfgWorkDays" type="number" min="1" max="30" step="1" class="ltr" required />
+            </div>
+            <div class="form-group">
+              <label for="cfgOffDays">أيام الراحة (0–60)</label>
+              <input id="cfgOffDays" type="number" min="0" max="60" step="1" class="ltr" required />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label for="cfgSignStart">بداية التوقيع</label>
+              <input id="cfgSignStart" type="time" class="ltr" required />
+            </div>
+            <div class="form-group">
+              <label for="cfgSignEnd">نهاية وقت التوقيع</label>
+              <input id="cfgSignEnd" type="time" class="ltr" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cfgDayStartHour">ساعة بداية اليوم الوظيفي (للمناوبات الليلية)</label>
+            <select id="cfgDayStartHour">
+              <option value="0">00:00 (منتصف الليل)</option>
+              <option value="4">04:00 فجراً</option>
+              <option value="5">05:00 فجراً</option>
+              <option value="6">06:00 صباحاً</option>
+              <option value="7">07:00 صباحاً</option>
+              <option value="8">08:00 صباحاً</option>
+            </select>
+            <small>عند اختيار <span class="ltr">06:00</span> مثلاً، يبقى الوقت بعد منتصف الليل حتى السادسة محسوباً ضمن مناوبة الأمس.</small>
+          </div>
+          <div class="form-group">
+            <label for="cfgUrl">رابط بوابة التوقيع</label>
+            <input id="cfgUrl" type="url" class="ltr" placeholder="https://hr.medmsy.org/Attendances/edit/" required />
+          </div>
+          <button type="submit" id="btnSaveSettings" class="btn btn-primary">حفظ الإعدادات وتحديث الجدول</button>
+        </form>
+
+        <div>
+          <div class="card">
+            <div class="sec-title">
+              <span class="sec-title-main">
+                <svg class="icon" style="color:var(--warn)"><use href="#ico-bell"/></svg>
+                <span>منبّهات تقويم الجهاز</span>
+              </span>
+              <span class="badge b-signed">بدون إنترنت</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 12px 0;line-height:1.65;">
+              تصدير 90 يوماً لتقويم الجهاز مع منبهات متدرجة ذكية داخل نافذة التوقيع، وتحديث تلقائي دون تكرار عند إعادة التصدير.
+            </p>
+            <button type="button" id="btnExport90Ics" class="btn btn-secondary">
+              <svg class="icon-sm"><use href="#ico-calendar"/></svg>
+              <span>تصدير 90 يوماً للتقويم</span>
+            </button>
+          </div>
+
+          <details class="tech-details">
+            <summary>
+              <span class="sec-title-main">
+                <svg class="icon" style="color:var(--muted)"><use href="#ico-info"/></svg>
+                <span>معلومات تقنية والتحديثات</span>
+              </span>
+              <svg class="icon chev"><use href="#ico-chev-down"/></svg>
+            </summary>
+            <div class="tech-body">
+              <div class="diag-row">
+                <span>طريقة التشغيل</span>
+                <span id="diagMode" class="diag-val">متصفح عادي</span>
+              </div>
+              <div class="diag-row">
+                <span>العمل دون إنترنت</span>
+                <span id="diagSw" class="diag-val">جاري الفحص...</span>
+              </div>
+              <div class="diag-row">
+                <span>إصدار التطبيق</span>
+                <span class="diag-val ltr">v5.1.1</span>
+              </div>
+              <div class="two-col" style="margin-top:12px;">
+                <button type="button" id="btnCheckUpdates" class="btn btn-secondary">
+                  <svg class="icon-sm"><use href="#ico-refresh"/></svg>
+                  <span>فحص التحديثات</span>
+                </button>
+                <button type="button" id="btnOpenInstallGuide" class="btn btn-secondary">
+                  <svg class="icon-sm"><use href="#ico-phone"/></svg>
+                  <span>طريقة التثبيت</span>
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Day Edit Dialog -->
+  <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalDayTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="modalDayTitle">تعديل اليوم</h3>
+        <button type="button" class="close-x" data-close-modal="dayModal" aria-label="إغلاق">
+          <svg class="icon"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label for="modalType">حالة هذا اليوم (استثناء مستقل عن بقية الجدول)</label>
+        <select id="modalType">
+          <option value="default">حسب النمط الافتراضي</option>
+          <option value="work">يوم عمل (نوبة بديلة / إضافية)</option>
+          <option value="off">خارج النوبة (تبديل راحة)</option>
+          <option value="leave">إجازة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="modalSwap">تبديل مع زميل / ملاحظة</label>
+        <input id="modalSwap" type="text" maxlength="300" placeholder="مثال: بدّلت مع أحمد" />
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:12px;min-height:44px;">
+        <input id="modalSigned" type="checkbox" style="width:22px;height:22px;accent-color:var(--success);flex-shrink:0;" />
+        <label for="modalSigned" style="margin:0;cursor:pointer;font-size:14px;">تم التوقيع لهذا اليوم</label>
+      </div>
+      <div class="action-stack" style="margin-top:10px;">
+        <button type="button" id="btnSaveDayModal" class="btn btn-primary">حفظ التعديل</button>
+        <div class="two-col">
+          <button type="button" id="btnDayAddIcs" class="btn btn-secondary">إضافة للتقويم</button>
+          <button type="button" id="btnDayCancelIcs" class="btn btn-danger-outline">إلغاء من التقويم</button>
+        </div>
+        <p class="modal-hint">ملاحظة لتقويم الآيفون: في بعض إصدارات iOS قد لا يحذف ملف الإلغاء الحدث تلقائياً؛ عندها احذفه مباشرة من تطبيق التقويم.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Backup Confirmation Dialog -->
+  <div id="importConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="importModalTitle">تأكيد استيراد النسخة الاحتياطية</h3>
+        <button type="button" class="close-x" data-close-modal="importConfirmModal" aria-label="إغلاق">
+          <svg class="icon"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      <p id="importConfirmDesc" style="font-size:13.5px;line-height:1.7;color:#CBD5E1;margin:0 0 14px 0;"></p>
+      <div class="action-stack">
+        <button type="button" id="btnConfirmImport" class="btn btn-primary">نعم، استبدل البيانات الحالية</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="importConfirmModal">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Dialog -->
+  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="installModalTitle">تثبيت التطبيق على الشاشة الرئيسية</h3>
+        <button type="button" class="close-x" data-close-modal="installModal" aria-label="إغلاق">
+          <svg class="icon"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      <div style="font-size:13.5px;line-height:1.75;color:#CBD5E1;">
+        <b style="color:var(--primary);">أولاً: على الآيفون (عبر متصفح Safari):</b>
+        <ol class="step-list">
+          <li>افتح رابط التطبيق داخل متصفح <b>Safari</b>.</li>
+          <li>اضغط زر <b>المشاركة (Share)</b> أسفل الشاشة.</li>
+          <li>اختر <b>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</b>.</li>
+          <li>اضغط <b>إضافة</b>، ثم افتح التطبيق من الأيقونة الجديدة واضبط جدولك داخلها.</li>
+        </ol>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+        <b style="color:var(--success);">ثانياً: على أندرويد والكمبيوتر:</b>
+        <ol class="step-list">
+          <li>اضغط زر <b>«تثبيت التطبيق»</b>، أو من القائمة العلوية اختر <b>تثبيت التطبيق</b>.</li>
+        </ol>
+      </div>
+      <div class="action-stack">
+        <button type="button" id="btnModalNativeInstall" class="btn btn-primary" style="display:none;">تثبيت مباشر الآن</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="installModal">فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" id="toastAction" class="btn-mini accent" style="display:none;flex-shrink:0;"></button>
+  </div>
+
+  <!-- Tiny fallback detector if opened directly via file:// where ES modules are blocked by CORS -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      var b = document.getElementById('localFileBanner');
+      if (b) b.classList.add('show');
+    }
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
